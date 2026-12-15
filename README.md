@@ -1,6 +1,6 @@
 # Write standup update
 
-Use the Claude Code skill to draft a Slack standup update from your Clockify entries, Linear tickets, and GitHub PRs. The bundled Clockify CLI also prints time entries grouped by ticket ID for a day or date range. Reports use the time zone in your Clockify profile.
+Use this skill in Codex or Claude Code to draft a Slack standup update from your Clockify entries, Linear tickets, and GitHub PRs. The bundled Clockify CLI also prints time entries grouped by ticket ID for a day or date range. Reports use the time zone in your Clockify profile.
 
 ## Set up your API key
 
@@ -36,6 +36,19 @@ If you use a custom TLS certificate bundle, set `SSL_CERT_FILE` to its PEM file 
 ## Set up VS Code
 
 Run `npm ci --prefix cli` from the repository root to install the Node type definitions used by the CLI’s TypeScript project.
+
+## Use the Codex skill
+
+From the repository root, link this checkout into your personal Codex skills so it is available from other projects.
+
+```sh
+mkdir -p "$HOME/.agents/skills"
+ln -s "$PWD" "$HOME/.agents/skills/write-standup-update"
+```
+
+Run `$write-standup-update` in Codex and add any notes for Today after the skill name. Restart Codex if the skill does not appear. See [Codex skill discovery](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills).
+
+The skill uses the Clockify API key from your environment or the checkout's `.env`. It uses `lc`, `gh`, and `jq` to check Linear tickets and GitHub PRs. [Standup workflow](SKILL.md)
 
 ## Use the Claude Code skill
 

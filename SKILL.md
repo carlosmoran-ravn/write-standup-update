@@ -1,6 +1,6 @@
 ---
 name: write-standup-update
-description: "Writes the developer's daily standup update for Slack in their fixed format: Yesterday, Today and Blockers, one short line per ticket with its ID, a short title and where it stands, with no PR links. Builds Yesterday from the developer's Clockify time entries (via the local clockify CLI), a time-tracker screenshot, or the previous working day's Linear and GitHub activity, checks every ticket's title and state, and asks about anything it can't place. Use it whenever the developer asks for a standup, a daily update, or a summary of what they did yesterday, or pastes a time-tracker screenshot for standup, even if they don't say 'standup'. Invoke with /write-standup-update [notes for Today]."
+description: Draft a Slack standup with Yesterday, Today, and Blockers from Clockify entries or Linear and GitHub activity. Use for daily work updates, summaries of yesterday's work, and time-tracker screenshots shared for standup.
 ---
 
 # Write standup update
@@ -54,14 +54,16 @@ Use these sources, best first:
 
 1. **Clockify, through the bundled CLI.**
 
+   Resolve the absolute path to the directory containing this `SKILL.md`. Substitute it for `/path/to/skill` so the command works from any current directory.
+
    ```bash
-   node "${CLAUDE_SKILL_DIR}/cli/main.mts"
+   node "/path/to/skill/cli/main.mts" -env "/path/to/skill/.env"
    ```
 
    - Use Node.js 22.18 or newer. The CLI contacts `api.clockify.me`. If the environment uses a custom TLS certificate bundle, set `SSL_CERT_FILE` to its PEM file path.
    - `-date YYYY-MM-DD` picks a day. `-date today` lists today's entries, which belong to Today only if the developer says so.
    - On Monday, append `-from YYYY-MM-DD -to yesterday`, using Friday's date for `-from`.
-   - Let the CLI load `CLOCKIFY_API_KEY` from the environment or `.env`. [API key setup](README.md#set-up-your-api-key)
+   - The CLI uses `CLOCKIFY_API_KEY` from the environment first. Pass `-env` with the checkout's `.env` path when using that file, or omit it to use the CLI's default lookup. [API key setup](README.md#set-up-your-api-key)
    - Build Yesterday from the **By ticket** section: one ticket, one line, however many entries it has.
    - An entry like `Code review CLAW-1463 ...` is a review of someone else's ticket: leave it out.
    - Entries under **No ticket ID** are meetings: leave them out. Ask about one that doesn't read as a meeting.
@@ -97,12 +99,7 @@ gh pr list --repo livsafe/liv-app-frontend --state all --search '"{TICKET_ID}" i
 
 Keep only titles that start with `{TICKET_ID} `, and skip `[ephemeral]` companion PRs.
 
-If a ticket has no PR and its state is just In Progress (or anything else that doesn't say where the work stands), ask the developer before drafting, with the `AskUserQuestion` tool rather than a chat question:
-
-- One question per such ticket, all in a single call (the tool takes up to four; batch the rest into a second call). The question names the ticket and its short title and asks where it stands or what got done, so the developer can add context.
-- `header` is the ticket ID (it fits the 12-character limit).
-- Two or three options with likely clauses, such as `Working on the implementation` or `Opening the PR today`. The tool adds an Other choice, where the developer types their own context.
-- Use the chosen or typed answer as the clause, reworded only to fit the line.
+If a ticket has no PR and its state gives no concrete update, ask the developer before drafting. Use the client's structured question tool if available, or ask in chat. Batch the questions within the tool's limits. Name each ticket by ID and short title and ask what they accomplished or where it stands. Offer a couple of likely answers when the evidence supports them and allow free text. Use the developer's answer as the status clause.
 
 ## Step 4: Draft Today
 
