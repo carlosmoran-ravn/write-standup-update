@@ -20,23 +20,27 @@ See [Clockify’s API key instructions](https://clockify.me/help/getting-started
 Use Node.js 22.18 or newer and run these commands from the repository root. Node runs the TypeScript directly. [Node.js TypeScript documentation](https://nodejs.org/docs/latest-v22.x/api/typescript.html)
 
 ```sh
-node write-standup-update/cli/main.mts                                 # Previous workday
-node write-standup-update/cli/main.mts -date today
-node write-standup-update/cli/main.mts -date 2026-11-03
-node write-standup-update/cli/main.mts -from 2026-11-02 -to 2026-11-06   # Both dates included
-node write-standup-update/cli/main.mts -from 2026-11-02                 # Through today
-node write-standup-update/cli/main.mts -env /path/to/.env -date yesterday
-node write-standup-update/cli/main.mts --help
+node cli/main.mts                                 # Previous workday
+node cli/main.mts -date today
+node cli/main.mts -date 2026-11-03
+node cli/main.mts -from 2026-11-02 -to 2026-11-06   # Both dates included
+node cli/main.mts -from 2026-11-02                 # Through today
+node cli/main.mts -env /path/to/.env -date yesterday
+node cli/main.mts --help
 ```
 
 The CLI checks the environment for `CLOCKIFY_API_KEY` first. It then checks the file passed with `-env` or, by default, `.env` next to `main.mts` followed by `.env` in the working directory.
 
 If you use a custom TLS certificate bundle, set `SSL_CERT_FILE` to its PEM file path before running the CLI.
 
+## Set up VS Code
+
+Run `npm ci --prefix cli` from the repository root to install the Node type definitions used by the CLI’s TypeScript project.
+
 ## Use the Claude Code skill
 
-Install the `write-standup-update` folder under your personal `~/.claude/skills/` directory. Set `CLOCKIFY_API_KEY` in Claude Code’s environment or put `.env` alongside the installed `cli/main.mts`. [Claude Code skill locations](https://code.claude.com/docs/en/skills#choose-where-skills-load)
+To install the bundled skill, link this checkout at `~/.claude/skills/write-standup-update`. Set `CLOCKIFY_API_KEY` in Claude Code’s environment or put `.env` alongside `cli/main.mts`. [Claude Code skill locations](https://code.claude.com/docs/en/skills#choose-where-skills-load)
 
-If you already maintain a personal copy, you can point its Clockify command to this repository’s `write-standup-update/cli/main.mts` by absolute path. Pass the absolute path to the repository’s `.env` with `-env`.
+If you already maintain a personal copy, you can point its Clockify command to this repository’s `cli/main.mts` by absolute path. Pass the absolute path to the repository’s `.env` with `-env`.
 
 Run `/write-standup-update` in Claude Code. Add any notes for Today after the command. The skill uses `lc`, `gh`, and `jq` to check Linear tickets and GitHub PRs. [Standup workflow](SKILL.md)
