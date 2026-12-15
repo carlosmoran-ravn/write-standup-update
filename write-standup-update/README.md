@@ -29,7 +29,7 @@ node write-standup-update/cli/main.mts -env /path/to/.env -date yesterday
 node write-standup-update/cli/main.mts --help
 ```
 
-The CLI checks the environment for `CLOCKIFY_API_KEY` first. It then checks the file passed with `-env` or, by default, `.env` next to `main.mts` followed by `.env` in the working directory. It also accepts the legacy spelling `CLOCKYFY_API_KEY`.
+The CLI checks the environment for `CLOCKIFY_API_KEY` first. It then checks the file passed with `-env` or, by default, `.env` next to `main.mts` followed by `.env` in the working directory.
 
 If you use a custom TLS certificate bundle, set `SSL_CERT_FILE` to its PEM file path before running the CLI.
 

@@ -8,7 +8,7 @@ import type { DateOptions, DateRange } from "./dates.mts";
 
 const baseUrl = "https://api.clockify.me/api/v1";
 const pageSize = 200;
-const keyNames = ["CLOCKIFY_API_KEY", "CLOCKYFY_API_KEY"];
+const apiKeyName = "CLOCKIFY_API_KEY";
 
 interface User {
   id: string;
@@ -40,12 +40,8 @@ export interface Report extends DateRange {
   now: number;
 }
 
-function keyFrom(values: Record<string, string | undefined>): string | undefined {
-  return keyNames.map((name) => values[name]).find(Boolean);
-}
-
 async function apiKey(envPath?: string): Promise<string> {
-  const envKey = keyFrom(process.env);
+  const envKey = process.env[apiKeyName];
   if (envKey) return envKey;
 
   const paths = envPath ? [envPath] : [fileURLToPath(new URL(".env", import.meta.url)), ".env"];
@@ -57,10 +53,10 @@ async function apiKey(envPath?: string): Promise<string> {
       if (!envPath && (error as NodeJS.ErrnoException).code === "ENOENT") continue;
       throw error;
     }
-    const key = keyFrom(parseEnv(contents));
+    const key = parseEnv(contents)[apiKeyName];
     if (key) return key;
   }
-  throw new Error(`no API key: set ${keyNames.join(" or ")} in the environment or a .env (looked in ${paths.join(", ")})`);
+  throw new Error(`no API key: set ${apiKeyName} in the environment or a .env (looked in ${paths.join(", ")})`);
 }
 
 async function certificateBundle(): Promise<Buffer | undefined> {

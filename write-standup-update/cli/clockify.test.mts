@@ -54,13 +54,13 @@ test("uses profile midnight across daylight saving changes", () => {
   assert.equal(midnightGap.startOfDay("2018-11-04"), Date.parse("2018-11-04T03:00:00Z"));
 });
 
-test("reads a legacy dotenv key and fetches every page in the profile time zone", async (t) => {
+test("reads the dotenv key and fetches every page in the profile time zone", async (t) => {
   const directory = await mkdtemp(join(tmpdir(), "clockify-test-"));
   t.after(() => rm(directory, { recursive: true, force: true }));
   const env = join(directory, ".env");
-  await writeFile(env, "# Local settings\n\nexport CLOCKYFY_API_KEY = 'fixture-key'\n");
+  await writeFile(env, "# Local settings\n\nexport CLOCKIFY_API_KEY = 'fixture-key'\n");
 
-  for (const name of ["CLOCKIFY_API_KEY", "CLOCKYFY_API_KEY", "SSL_CERT_FILE"]) {
+  for (const name of ["CLOCKIFY_API_KEY", "SSL_CERT_FILE"]) {
     const original = process.env[name];
     delete process.env[name];
     t.after(() => {
