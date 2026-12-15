@@ -46,7 +46,7 @@ mkdir -p "$HOME/.agents/skills"
 ln -s "$PWD" "$HOME/.agents/skills/write-standup-update"
 ```
 
-Run `$write-standup-update` in Codex and add any notes for Today after the skill name. Restart Codex if the skill does not appear. See [Codex skill discovery](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills).
+In the Codex CLI or IDE, type `$write-standup-update` in the prompt, or open the skill picker with `/skills`. In the ChatGPT desktop app, type `@` in the composer and select `write-standup-update`. Add any notes for Today after the skill mention. Restart Codex if the skill picker does not show it. [Codex skill invocation](https://learn.chatgpt.com/docs/build-skills#how-chatgpt-and-codex-use-skills)
 
 The skill uses the Clockify API key from your environment or the checkout's `.env`. It uses `lc`, `gh`, and `jq` to check Linear tickets and GitHub PRs. [Standup workflow](SKILL.md)
 
